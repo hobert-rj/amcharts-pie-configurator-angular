@@ -1,59 +1,90 @@
-# AmChart PieChart Configurator (Test Project)
+# AmCharts Pie Chart Configurator
 
-Welcome to the AmChart PieChart Configurator Test Project! This project demonstrates the power of Angular and AmCharts in creating an intuitive application that empowers users to create, customize, and manage pie charts effortlessly.
+Angular 16 app for creating and configuring pie charts with [amCharts 5](https://www.amcharts.com/). Built as a timed assignment for an Angular interview, so the scope is intentionally small.
 
-## Overview
+**Demo:** https://hobert-rj.github.io/amchart-piechart-configurator/
 
-This project showcases an Angular application designed to provide users with a hands-on experience in creating and interacting with dynamic pie charts. With AmCharts integration, users can not only visualize data in an engaging manner but also fine-tune the appearance and behavior of each chart.
+## Features
 
-## Key Features
+- **Multiple charts** — add and remove pie charts on the home page; each chart has its own settings and is rendered with amCharts 5.
+- **Chart settings** — per-chart settings page with:
+  - a theme selector (9 bundled amCharts themes: Animated, Dataviz, Frozen, Kelly, Material, Micro, Moonrise, Responsive, Spirited) and an animation toggle for the Animated theme;
+  - radius, inner radius (donut), start angle, and end angle;
+  - legend center X/Y and X/Y positions;
+  - multiple series, each with configurable category and value field names and editable data rows.
+- **Lazy-loaded routes** — the home and settings pages are standalone components loaded on demand; hash routing (`useHash: true`) is enabled for GitHub Pages.
+- **Tests and linting** — Karma/Jasmine specs and ESLint are configured.
 
-- **Dynamic Chart Creation:** Add new charts on-the-fly, enabling users to visualize diverse data sets in separate pie charts.
-- **Data Management:** Effortlessly add, remove, and modify data points within each chart for accurate representation.
-- **Customization:** Tailor chart appearances to your preferences with options like structure, labels, and themes.
-- **Theme Switching:** Toggle between different themes to explore how each one transforms the visual impact of your charts.
+## Tech stack
 
-## Demo
+- Angular 16.2, TypeScript 5.1, RxJS 7.8
+- `@amcharts/amcharts5` 5.3.16 (percent/pie chart module and themes)
+- Angular Material 16 and CDK
+- Karma + Jasmine for unit tests, ESLint (`@angular-eslint`)
 
-You can try out the canvas-web-paint by visiting [🔗 this link](https://hobert-rj.github.io/amchart-piechart-configurator/).
+## Getting started
 
-## Getting Started
+The project was generated with Angular CLI 16.2.1, and the GitHub Actions workflow uses Node.js 18.
 
-This project was built using the [Angular CLI](https://github.com/angular/angular-cli) version 16.2.1. To get started:
-
-1. Clone the repository: 
 ```bash
-git clone https://github.com/hobert-rj/amchart-piechart-configurable.git
-```
-2. Navigate to the project directory: 
-```bash
-cd amchart-piechart-configurable
-```
-3. Install dependencies: 
-```bash
+git clone https://github.com/hobert-rj/amchart-piechart-configurator.git
+cd amchart-piechart-configurator
 yarn install
+yarn start
 ```
 
-4. After installation, run this command for a development server, and open your browser to `http://localhost:4200/`. The application will automatically reload as you make changes.
-```bash 
-ng serve
+Then open `http://localhost:4200/`. The dev server reloads on source changes.
+
+The repository includes a `yarn.lock`. To use npm instead:
+
+```bash
+npm install --legacy-peer-deps
+npm start
 ```
 
-## Contribution and Feedback
+## Scripts
 
-Contributions are welcomed! If you encounter any issues or have ideas for enhancements, please feel free to submit a pull request. This project serves as a great opportunity to explore Angular, AmCharts, and data visualization best practices.
+| Command | Description |
+|---|---|
+| `yarn start` | Run the development server (`ng serve`). |
+| `yarn build` | Build the app into `dist/amchart-piechart-configurator` (production configuration by default). |
+| `yarn build:prod` | Production build (`ng build --configuration=production`). |
+| `yarn test` | Run Karma/Jasmine unit tests. |
+| `yarn lint` | Run ESLint. |
 
-## Built With
+Use `npm run <script>` if you installed dependencies with npm.
 
-- [Angular CLI](https://angular.io/cli) - A powerful platform for building interactive web applications.
-- [AmCharts](https://www.amcharts.com/) - A versatile JavaScript library for creating dynamic and interactive charts.
+For a headless single-run test pass with coverage (as used in the workflow):
+
+```bash
+yarn test --configuration=production
+```
+
+## Deployment
+
+`.github/workflows/build-and-deploy.yml` runs on pushes to `main`: it installs dependencies with `yarn install --frozen-lockfile`, lints, runs the headless tests, builds with `--base-href /<repository-name>/`, and publishes the build to the `gh-pages` branch using `peaceiris/actions-gh-pages`. The demo link above is served from GitHub Pages.
+
+## Project structure
+
+```text
+src/app/
+├── app.module.ts, app-routing.module.ts
+└── pie-chart/
+    ├── pie-chart.module.ts, pie-chart-routing.module.ts
+    ├── pages/home/        # chart list: add/delete charts
+    ├── pages/setting/     # per-chart settings form
+    ├── lib/component/     # chart, header, footer components
+    ├── services/          # SettingService (in-memory state)
+    ├── types/             # ChartSetting, AmChartTheme
+    └── function.ts
+```
+
+## Notes and limitations
+
+- Client-side app only, with no backend: state lives in `SettingService` in memory and resets when the page is reloaded.
+- New charts start from the same built-in sample dataset (three countries and sales values); data is edited manually in the settings page.
+- Changes made on the settings page are applied when you return to the chart list; new series and data rows are staged until the settings page is left.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
-
-## Acknowledgments
-
-A special thanks to the supportive Angular and AmCharts communities, which provide valuable resources and tools for creating impactful applications.
-
-For detailed usage instructions on Angular CLI, refer to the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+No license file is included in this repository.
