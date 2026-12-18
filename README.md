@@ -2,7 +2,7 @@
 
 Angular 16 app for creating and configuring pie charts with [amCharts 5](https://www.amcharts.com/). Built as a timed assignment for an Angular interview, so the scope is intentionally small.
 
-**Demo:** https://hobert-rj.github.io/amchart-piechart-configurator/
+**Demo:** https://hobert-rj.github.io/amcharts-pie-configurator-angular/
 
 ## Features
 
@@ -27,8 +27,8 @@ Angular 16 app for creating and configuring pie charts with [amCharts 5](https:/
 The project was generated with Angular CLI 16.2.1, and the GitHub Actions workflow uses Node.js 18.
 
 ```bash
-git clone https://github.com/hobert-rj/amchart-piechart-configurator.git
-cd amchart-piechart-configurator
+git clone https://github.com/hobert-rj/amcharts-pie-configurator-angular.git
+cd amcharts-pie-configurator-angular
 yarn install
 yarn start
 ```
